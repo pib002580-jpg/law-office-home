@@ -158,11 +158,11 @@
     .gallery-viewport:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
     .gallery-track { display: flex; width: max-content; }
     .gallery-group { display: flex; gap: 14px; padding-right: 14px; }
-    .gallery-group img { flex: 0 0 auto; height: 255px; width: auto; max-width: none; border-radius: var(--radius); border: 1px solid #64748B; }
+    .gallery-group img { flex: 0 0 auto; width: 250px; height: 310px; max-width: none; object-fit: cover; object-position: center 30%; border-radius: var(--radius); border: 1px solid #64748B; background: var(--muted); }
     .gallery-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .gallery-toggle { margin-top: 0; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #64748B; background: var(--card); color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; }
     .gallery-toggle:hover { border-color: var(--primary); }
-    @media (max-width: 640px) { .gallery-group img { height: 200px; max-width: none; } }
+    @media (max-width: 640px) { .gallery-group img { width: 200px; height: 250px; } }
     .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
     .why .card h3 { color: var(--fg); }
     .why-title { margin-top: 48px; font-size: 22px; }
@@ -512,7 +512,7 @@
       <div class="wrap">
         <span class="eyebrow">갤러리</span>
         <h2 id="gallery-title">리더스 갤러리</h2>
-        <div class="gallery-viewport" id="gallery-viewport" role="region" aria-roledescription="자동 넘김 갤러리" aria-label="리더스 활동 사진 목록" tabindex="0">
+        <div class="gallery-viewport" id="gallery-viewport" role="region" aria-roledescription="자동재생 갤러리" aria-label="리더스 활동 사진 목록" tabindex="0">
           <div class="gallery-track" id="gallery-track">
             <div class="gallery-group">
               <img src="assets/gallery/1.jpg" alt="리더스 활동 사진 1" width="1000" height="1441">
@@ -548,7 +548,7 @@
         </div>
         <div class="gallery-controls">
           <button class="gallery-toggle" id="gallery-prev" type="button" aria-controls="gallery-viewport">이전 사진</button>
-          <button class="gallery-toggle" id="gallery-toggle" type="button" aria-controls="gallery-viewport">자동 넘김 멈추기</button>
+          <button class="gallery-toggle" id="gallery-toggle" type="button" aria-controls="gallery-viewport">자동재생 정지</button>
           <button class="gallery-toggle" id="gallery-next" type="button" aria-controls="gallery-viewport">다음 사진</button>
         </div>
       </div>
@@ -706,7 +706,7 @@
       });
       function setLabel() {
         btn.disabled = reduce;
-        btn.textContent = reduce ? '자동 넘김 꺼짐' : (playing ? '자동 넘김 멈추기' : '자동 넘김 재생');
+        btn.textContent = reduce ? '자동재생 꺼짐' : (playing ? '자동재생 정지' : '자동재생 시작');
       }
       function isPaused() {
         // 마우스가 갤러리 위에 있거나 갤러리 안·이전/다음 버튼에 키보드 포커스가 있을 때 잠시 멈춥니다.
