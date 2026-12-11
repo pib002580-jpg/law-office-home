@@ -261,8 +261,54 @@
       footer { padding-bottom: 96px; }
       .faq details { padding: 14px 16px; }
     }
+    /* 모바일 가독성 (640px 이하): 글자·터치 영역 확대, 좌우 여백 축소 */
+    @media (max-width: 640px) {
+      body { font-size: 17px; line-height: 1.75; }
+      .wrap { padding: 0 14px; }
+      .eyebrow { font-size: 15px; }
+      .lead { font-size: 17px; }
+      h2 { font-size: 26px; line-height: 1.35; }
+      h3 { line-height: 1.4; }
+      .card { padding: 20px 18px; }
+      .card h3 { font-size: 19px; }
+      .card p { font-size: 16px; }
+      .svc h3 { font-size: 20px; }
+      .svc p { font-size: 16px; }
+      .spot h3 { font-size: 21px; }
+      .spot p { font-size: 16px; }
+      .spot-note { font-size: 16px; padding: 16px 18px; }
+      .other-title { font-size: 21px; }
+      .why-title { font-size: 21px; }
+      .stat { padding: 16px; }
+      .stat strong { font-size: 24px; }
+      .stat span { font-size: 15px; }
+      .profile { padding: 22px 18px; }
+      .profile h3 { font-size: 24px; }
+      .profile .role { font-size: 15px; }
+      .profile .intro { font-size: 16px; }
+      .profile ul { font-size: 16px; }
+      .process h3 { font-size: 20px; }
+      .process .step { font-size: 15px; }
+      .faq summary { font-size: 17px; min-height: 48px; display: flex; align-items: center; }
+      .faq details { padding: 14px 18px; }
+      .faq details p { font-size: 16px; }
+      .contact-item strong { font-size: 17px; }
+      .contact-item span { font-size: 16px; }
+      .trust-list { font-size: 16px; }
+      .form-msg { font-size: 16px; }
+      .hero .desc { font-size: 16px; }
+      .hero .scope { font-size: 15px; }
+      .hero-card li { font-size: 16px; }
+      .hero-card .hint { font-size: 15px; }
+      .btn { min-height: 52px; font-size: 17px; padding: 14px 22px; }
+      .hero-pause { min-height: 46px; font-size: 15px; }
+      .gallery-toggle { min-height: 52px; font-size: 16px; }
+      .gallery-controls .gallery-toggle { min-height: 52px; font-size: 15px; padding: 10px 6px; }
+      .mobile-cta a { min-height: 52px; font-size: 16px; }
+      footer { font-size: 15px; }
+    }
     @media (max-width: 380px) {
-      .mobile-cta a { font-size: 14px; }
+      .mobile-cta a { font-size: 15px; }
       .stats { grid-template-columns: 1fr; }
       .hero h1 { font-size: 25px; }
     }
