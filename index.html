@@ -312,6 +312,68 @@
       .stats { grid-template-columns: 1fr; }
       .hero h1 { font-size: 25px; }
     }
+    /* 모바일 전용 1열 레이아웃 (600px 이하만 적용, PC 스타일은 변경하지 않음) */
+    @media (max-width: 600px) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { overflow-x: hidden; }
+      /* 좌우 여백 14px → 카드 폭은 화면의 약 91~94% */
+      .wrap { width: 100%; padding-left: 14px; padding-right: 14px; }
+
+      /* 모든 다열 grid를 1열로 */
+      .hero-grid, .info-grid, .services, .spotlight, .why, .process,
+      .stats, .profile-wrap, .consult-grid, footer .cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-grid, .consult-grid, .profile-wrap, footer .cols { gap: 20px; }
+      .info-grid, .services, .spotlight, .why, .process { gap: 14px; }
+      .consult-grid:has(form[hidden]) { max-width: none; }
+
+      /* 카드는 폭을 가득 사용 */
+      .card, .profile, .stat, .hero-card, .faq details { width: 100%; min-width: 0; }
+
+      /* 히어로: 제목 → 설명 → 상담 버튼 → 상담 안내 카드 */
+      .hero-grid > div, .hero-card { min-width: 0; }
+      .hero-card { padding: 22px 18px; }
+      .hero-card .phone { font-size: 24px; }
+
+      /* 검찰 경력: 숫자 카드는 세로 1열, 크게 */
+      .stat { padding: 18px; }
+      .stat strong { font-size: 26px; }
+      .stat span { font-size: 16px; }
+      .profile .avatar { width: 80px; height: 80px; font-size: 22px; }
+
+      /* 진행 절차: 한 단계씩 위에서 아래로 */
+      .process .step { font-size: 16px; }
+
+      /* 갤러리: 슬라이드 유지, 사진 한 장을 화면 폭만큼 크게 (원본 사진은 그대로, 잘리지 않게 contain) */
+      .gallery-group { gap: 12px; padding-right: 12px; }
+      .gallery-group img {
+        width: min(calc(100vw - 28px), 560px);
+        height: min(calc((100vw - 28px) * 1.1), 620px);
+        object-fit: contain; object-position: center;
+        background: var(--muted);
+      }
+
+      /* FAQ: 폭을 충분히 사용 */
+      .faq { gap: 10px; }
+      .faq details { padding: 14px 16px; }
+      .faq summary { font-size: 17px; line-height: 1.5; }
+      .faq details p { font-size: 16px; }
+
+      /* 전화 상담 영역: 세로 배치, 글씨 유지 */
+      .contact-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+      .contact-item strong { font-size: 19px; }
+      .contact-item span { display: block; font-size: 17px; }
+      .trust-list { font-size: 16px; }
+
+      /* 하단 정보 */
+      footer { font-size: 15px; }
+      footer .cols > div { min-width: 0; }
+      footer li { line-height: 1.6; }
+    }
+    @media (max-width: 380px) {
+      .hero-card .phone { font-size: 22px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-video, .hero-pause { display: none; }
       html { scroll-behavior: auto; }
