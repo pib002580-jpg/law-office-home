@@ -182,18 +182,19 @@
     nav.menu a:hover { color: var(--primary); }
     .call-top { font-weight: 800; color: var(--primary); text-decoration: none; white-space: nowrap; }
 
-    /* 히어로 (영상 배경) */
+    /* 히어로 (사무실 사진 배경) */
     .hero { position: relative; overflow: hidden; padding: 64px 0 56px; background: #0B1A3D; color: #fff; }
-    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-    .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 26, 61, .92) 0%, rgba(11, 26, 61, .78) 55%, rgba(11, 26, 61, .6) 100%); }
+    .hero-bg { position: absolute; left: 0; top: -10%; width: 100%; height: 110%; max-width: none; object-fit: cover; object-position: 60% 40%; z-index: 0; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 26, 61, .92) 0%, rgba(11, 26, 61, .84) 55%, rgba(11, 26, 61, .72) 100%); }
     .hero .wrap { position: relative; z-index: 2; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
     .hero h1 { font-size: clamp(30px, 4.6vw, 48px); color: #fff; }
     .hero .eyebrow { color: #FCD34D; }
     .hero .sub { font-size: clamp(17px, 2vw, 20px); font-weight: 600; margin-top: 14px; color: #fff; }
+    .hero .hero-name { font-size: 18px; font-weight: 700; color: #FCD34D; margin: 14px 0 0; }
+    .hero .hero-name + .sub { margin-top: 8px; }
     .hero .desc { color: #E2E8F0; margin-top: 10px; }
     .hero .scope { font-size: 14px; margin-top: 12px; opacity: .92; }
-    .hero-pause { margin-top: 16px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(11, 26, 61, .6); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     .hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
     .hero .btn-ghost:hover { border-color: #fff; }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -309,6 +310,8 @@
     footer .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
     footer strong { color: var(--fg); }
     footer ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+    footer .members { font-size: 16px; color: var(--fg); margin-bottom: 4px; }
+    footer .members span { white-space: nowrap; }
 
     /* 모바일 하단 고정 CTA */
     .mobile-cta { display: none; }
@@ -409,7 +412,6 @@
       .hero-card li { font-size: 16px; }
       .hero-card .hint { font-size: 15px; }
       .btn { min-height: 52px; font-size: 17px; padding: 14px 22px; }
-      .hero-pause { min-height: 46px; font-size: 15px; }
       .gallery-toggle { min-height: 52px; font-size: 16px; }
       .gallery-controls .gallery-toggle { min-height: 52px; font-size: 15px; padding: 10px 6px; }
       .mobile-cta a { min-height: 52px; font-size: 16px; }
@@ -483,7 +485,6 @@
       .hero-card .phone { font-size: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-video, .hero-pause { display: none; }
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
@@ -512,13 +513,12 @@
 
     <!-- 1. 핵심 정보 (히어로) -->
     <section class="hero" id="top">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-        <source src="legal-office-hero%20(3).mp4" type="video/mp4">
-      </video>
+      <img class="hero-bg" src="assets/gallery/13.jpg" alt="" width="1000" height="746" fetchpriority="high" decoding="async">
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">수원 · 광교 형사 서류 작성 법무사</span>
           <h1>검찰수사관 33년 경력, 형사 서류를 사실관계 중심으로 작성합니다</h1>
+          <p class="hero-name">리더스 합동 법무사 사무소 · 박인복 법무사</p>
           <p class="sub">고소장·불송치 결정 이의신청서·피의자 의견서·항고장</p>
           <p class="desc">리더스 합동 법무사 사무소는 검찰에서 근무하며 익힌 사실관계와 자료 정리 경험을 바탕으로 사건 경위를 먼저 정리하고, 필요한 서류 작성을 돕습니다.</p>
           <p class="desc scope">법무사는 법무사법에 따라 형사 관련 서류, 법원 제출서류, 등기·공탁 관련 신청서류 등의 작성 업무를 도와드립니다. 변호사의 법률사무는 하지 않습니다.</p>
@@ -526,7 +526,6 @@
             <a class="btn btn-primary" href="tel:010-8760-6064">전화 상담 010-8760-6064</a>
             <a class="btn btn-ghost" href="#services">업무 분야 보기</a>
           </div>
-          <button class="hero-pause" id="hero-video-toggle" type="button">배경 영상 일시정지</button>
         </div>
 
         <aside class="hero-card" aria-label="상담 안내">
@@ -765,12 +764,6 @@
               <img src="assets/gallery/2.jpg" alt="박인복 법무사의 검찰 재직기념패 사진" width="1000" height="750" loading="lazy" decoding="async">
               <img src="assets/gallery/3.jpg" alt="검찰봉직기념 패 사진" width="750" height="1000" loading="lazy" decoding="async">
               <img src="assets/gallery/4.jpg" alt="박인복 법무사가 검찰 재직 당시 받은 법무부장관 표창장 사진" width="1000" height="1278" loading="lazy" decoding="async">
-              <!-- [사진 설명 확인 필요] 인물 성명과 촬영 시기 -->
-              <img src="assets/gallery/5.jpg" alt="수원지방검찰청 청사 앞에서 찍은 인물 사진" width="1000" height="750" loading="lazy" decoding="async">
-              <!-- [사진 설명 확인 필요] 촬영 시기(검찰 재직 당시인지) -->
-              <img src="assets/gallery/7.jpg" alt="검찰 로고와 깃발 앞에서 찍은 박인복 법무사 사진" width="1000" height="1276" loading="lazy" decoding="async">
-              <!-- [사진 설명 확인 필요] 인물 성명과 촬영 시기 -->
-              <img src="assets/gallery/8.jpg" alt="검찰 로고가 있는 실내에서 찍은 인물 사진" width="1000" height="750" loading="lazy" decoding="async">
               <img src="assets/gallery/10.jpg" alt="사무실 훈장증 사진" width="875" height="643" loading="lazy" decoding="async">
               <img src="assets/gallery/12.jpg" alt="박인복 법무사 사무실 사진" width="1000" height="742" loading="lazy" decoding="async">
               <img src="assets/gallery/13.jpg" alt="사무실 내부 사진" width="1000" height="746" loading="lazy" decoding="async">
@@ -781,9 +774,6 @@
               <img src="assets/gallery/2.jpg" alt="" width="1000" height="750" loading="lazy" decoding="async">
               <img src="assets/gallery/3.jpg" alt="" width="750" height="1000" loading="lazy" decoding="async">
               <img src="assets/gallery/4.jpg" alt="" width="1000" height="1278" loading="lazy" decoding="async">
-              <img src="assets/gallery/5.jpg" alt="" width="1000" height="750" loading="lazy" decoding="async">
-              <img src="assets/gallery/7.jpg" alt="" width="1000" height="1276" loading="lazy" decoding="async">
-              <img src="assets/gallery/8.jpg" alt="" width="1000" height="750" loading="lazy" decoding="async">
               <img src="assets/gallery/10.jpg" alt="" width="875" height="643" loading="lazy" decoding="async">
               <img src="assets/gallery/12.jpg" alt="" width="1000" height="742" loading="lazy" decoding="async">
               <img src="assets/gallery/13.jpg" alt="" width="1000" height="746" loading="lazy" decoding="async">
@@ -859,7 +849,7 @@
       <div>
         <img src="assets/leaders-logo.png" alt="리더스 합동 법무사 사무소" width="165" height="37" style="display:block;margin-bottom:10px;">
         <ul>
-          <li>리더스 합동 법무사 사무소</li>
+          <li class="members"><strong>리더스 합동 법무사 사무소</strong> | 구성원 법무사 <span>김성태 · 박인복 · 이현구</span></li>
           <li>주소: 경기 수원시 영통구 광교중앙로248번길 7-2, A동 702호</li>
           <li>상담 예약 010-8760-6064</li>
         </ul>
@@ -983,26 +973,6 @@
         if (rmq.addEventListener) { rmq.addEventListener('change', function (e) { reduce = e.matches; if (e.matches) { playing = false; } setLabel(); }); }
       }
       window.requestAnimationFrame(tick);
-    })();
-
-    // 배경 영상 일시정지 버튼 (움직임이 계속되는 영상의 정지 수단)
-    (function () {
-      var vid = document.querySelector('.hero-video');
-      var hb = document.getElementById('hero-video-toggle');
-      if (!vid || !hb) return;
-      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (rm && rm.matches) { vid.pause(); }
-      if (rm && rm.addEventListener) { rm.addEventListener('change', function (e) { if (e.matches) { vid.pause(); } }); }
-      function syncLabel() { hb.textContent = vid.paused ? '배경 영상 재생' : '배경 영상 일시정지'; }
-      vid.addEventListener('play', syncLabel);
-      vid.addEventListener('pause', syncLabel);
-      syncLabel();
-      hb.addEventListener('click', function () {
-        if (vid.paused) {
-          var p = vid.play();
-          if (p && p.catch) { p.catch(syncLabel); }
-        } else { vid.pause(); }
-      });
     })();
 
     // 데모용: 실제 전송 서버가 없으므로 접수 흐름만 안내합니다. 연결 시 이 부분을 교체하세요.
