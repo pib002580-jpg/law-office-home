@@ -211,6 +211,11 @@
     /* 사무소 정보 */
     .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
     .map-link { display: inline-block; margin-top: 12px; font-weight: 700; }
+    .map-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 12px; }
+    .map-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+    @media (min-width: 601px) and (max-width: 859px) { .call-label { display: none; } }
+    .pc-note, .contact-item .pc-note { display: none; font-size: 14px; }
+    @media (hover: hover) and (pointer: fine) { .pc-note, .contact-item .pc-note { display: block; margin-top: 6px; } }
 
     /* 형사 특화 */
     .spotlight { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -505,7 +510,7 @@
           <li><a href="#consult">상담 안내</a></li>
         </ul>
       </nav>
-      <a class="call-top" href="tel:010-8760-6064">010-8760-6064</a>
+      <a class="call-top" href="tel:010-8760-6064"><span class="call-label">전화 상담</span> 010-8760-6064</a>
     </div>
   </header>
 
@@ -537,6 +542,7 @@
           </ol>
           <a class="phone" href="tel:010-8760-6064">☎ 010-8760-6064</a>
           <span class="hint">상담 가능 시간 평일 09:00~18:00</span>
+          <span class="pc-note">PC에서 보고 계시면 휴대전화로 위 번호에 전화해 주세요.</span>
         </aside>
       </div>
     </section>
@@ -550,9 +556,10 @@
           <article class="card">
             <span class="tag">주소</span>
             <h3>경기 수원시 영통구 광교중앙로248번길 7-2, A동 702호</h3>
-            <p>상현역 1번 출구에서 나와 도보 15분, 광교중앙역 1번 출구에서 나와 도보 30분 거리입니다. 광교에 있는 수원지방법원과도 가깝습니다. 사무소는 스타벅스가 있는 광교원희캐슬 A동 702호입니다.</p>
+            <p>상현역 3번 출구에서 도보 약 14분, 광교중앙역 1번 출구에서 나와 도보 30분 거리입니다. 광교에 있는 수원지방법원과도 가깝습니다. 사무소는 스타벅스가 있는 광교원희캐슬 A동 702호입니다.</p>
             <p>방문 전에는 전화(010-8760-6064)로 일정을 먼저 확인해 주세요.</p>
             <a class="map-link" href="https://map.naver.com/v5/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EA%B4%91%EA%B5%90%EC%A4%91%EC%95%99%EB%A1%9C248%EB%B2%88%EA%B8%B8%207-2" target="_blank" rel="noopener">네이버 지도에서 위치 보기 →</a>
+            <div class="map-links"><a href="https://map.kakao.com/link/map/25979715" target="_blank" rel="noopener">카카오맵에서 건물 위치 보기 →</a><a href="https://map.kakao.com/link/to/25979715" target="_blank" rel="noopener">카카오맵 길찾기 →</a></div>
           </article>
           <article class="card">
             <span class="tag">상담 시간·주차</span>
@@ -801,7 +808,7 @@
             <div class="contact-list">
               <a class="card contact-item" href="tel:010-8760-6064">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-                <div><strong>전화 상담 · 상담 예약</strong><span>010-8760-6064 · 평일 09:00~18:00</span></div>
+                <div><strong>전화 상담 · 상담 예약</strong><span>010-8760-6064 · 평일 09:00~18:00</span><span class="pc-note">PC에서 보고 계시면 휴대전화로 위 번호에 전화해 주세요.</span></div>
               </a>
             </div>
             <ul class="trust-list">
@@ -851,7 +858,7 @@
         <ul>
           <li class="members"><strong>리더스 합동 법무사 사무소</strong> | 구성원 법무사 <span>김성태 · 박인복 · 이현구</span></li>
           <li>주소: 경기 수원시 영통구 광교중앙로248번길 7-2, A동 702호</li>
-          <li>상담 예약 010-8760-6064</li>
+          <li>상담 예약 <a href="tel:010-8760-6064">010-8760-6064</a></li>
         </ul>
       </div>
       <div>
