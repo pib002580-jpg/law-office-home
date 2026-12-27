@@ -632,6 +632,20 @@
       section { padding: 28px 0; }
       section:not(.hero) .eyebrow { display: none; }
     }
+  /* 네이버 상담 예약 버튼 */
+.btn-naver, .hero .btn-naver, .hero-doc .btn-naver { background: #067A3B; color: #fff; border-color: transparent; }
+.btn-naver:hover, .hero .btn-naver:hover, .hero-doc .btn-naver:hover { background: #05602F; border-color: transparent; }
+.booking-band { padding: 8px 0 40px; text-align: center; }
+.booking-band .btn { min-width: min(100%, 320px); }
+@media (max-width: 640px) {
+  .mobile-cta { gap: 6px; }
+  .mobile-cta a.btn { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .mobile-cta { padding-left: 8px; padding-right: 8px; }
+  .mobile-cta a.btn { font-size: 14px; }
+}
   </style>
 </head>
 <body>
@@ -669,6 +683,7 @@
           <p class="desc">33년은 검찰수사관 근무 경력입니다. 사건 경위와 증거자료를 먼저 정리한 뒤 필요한 서류 작성을 돕습니다.</p>
           <p class="desc scope">법무사는 법원·공소청 제출서류 작성과 등기·공탁 업무 등을 하며, 소송대리·수사기관 대리는 하지 않습니다.</p>
           <div class="cta-row">
+            <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/1812275" target="_blank" rel="noopener">네이버 상담 예약</a>
             <a class="btn btn-primary" href="tel:010-8760-6064">전화 상담 010-8760-6064</a>
             <a class="btn btn-ghost" href="#services">업무 분야 보기</a>
           </div>
@@ -977,6 +992,7 @@
         </div>
       </div>
     </section>
+  <div class="booking-band"><div class="wrap"><a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/1812275" target="_blank" rel="noopener">네이버 상담 예약</a></div></div>
   </main>
 
   <footer>
@@ -1022,6 +1038,7 @@
   </footer>
 
   <nav class="mobile-cta" aria-label="빠른 상담">
+  <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/1812275" target="_blank" rel="noopener" aria-label="네이버 상담 예약">상담 예약</a>
     <a class="btn btn-primary" href="tel:010-8760-6064">전화 상담</a>
     <a class="btn btn-ghost" href="#services">업무 안내</a>
   </nav>
