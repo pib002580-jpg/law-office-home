@@ -236,3 +236,7 @@ footer .members span { white-space: nowrap; }
   .mobile-cta { padding-left: 8px; padding-right: 8px; }
   .mobile-cta a.btn { font-size: 14px; }
 }
+
+/* 법률정보 메뉴 추가에 따른 간격 조정 */
+@media (min-width: 961px) { .top .wrap { gap: 12px; } .brand { white-space: nowrap; } nav.menu ul { column-gap: 10px; row-gap: 0; } nav.menu a { font-size: 13px; white-space: nowrap; } }
+@media (min-width: 961px) and (max-width: 1099px) { .top .wrap { gap: 8px; padding: 0 10px; } .brand { font-size: 14px; } nav.menu ul { column-gap: 7px; } nav.menu a { font-size: 12px; letter-spacing: -.03em; } .top .call-top { font-size: 13px; } }
