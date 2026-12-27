@@ -1,0 +1,32 @@
+name: IndexNow notify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Submit changed pages to IndexNow
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          if ($env:EVENT_NAME -eq 'workflow_dispatch') {
+            ./.github/scripts/indexnow.ps1 -Mode all
+          } else {
+            ./.github/scripts/indexnow.ps1 -Before $env:BEFORE_SHA -After $env:AFTER_SHA
+          }
+          exit $LASTEXITCODE
